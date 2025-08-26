@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: existing-single-inrepo-port-ingress-autodeploy-20250826090225
+  labels:
+    app: existing-single-inrepo-port-ingress-autodeploy-20250826090225
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: existing-single-inrepo-port-ingress-autodeploy-20250826090225
+  template:
+    spec:
+      imagePullSecrets:
+      - name: ghcr-image-pull-secret
+      containers:
+      - name: existing-single-inrepo-port-ingress-autodeploy-20250826090225
+        image: ghcr.io/fake-org/fake-registry/existing-single-inrepo-port-ingress-autodeploy-20250826090225:latest
+        resources:
+          requests:
+            cpu: 200m
+            memory: 512Mi
+          limits:
+            cpu: 1000m
+            memory: 2048Mi
+        ports:
+        - containerPort: 8080
+        envFrom:
+        - configMapRef:
+            name: existing-single-inrepo-port-ingress-autodeploy-20250826090225-container-vars
+    metadata:
+      labels:
+        app: existing-single-inrepo-port-ingress-autodeploy-20250826090225
